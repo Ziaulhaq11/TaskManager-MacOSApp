@@ -11,7 +11,13 @@ struct TaskListView: View {
     let title:String
     let tasks:[Task]
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        List(tasks) { task in
+            HStack {
+                Image(systemName: task.isCompleted ? "largecircle.fill.circle" : "circle")
+                Text(task.title) //These icons will come library. View -> Show library
+            }
+            
+        }
     }
 }
 

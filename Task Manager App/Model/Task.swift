@@ -28,6 +28,7 @@ struct Task: Identifiable, Hashable {
     
     static func examples() -> [Task] {
         [
+            Task(title: "Complete this video"),
            Task(title: "Here’s to the crazy ones"),
            Task(title: "the misfits, the rebels, the troublemakers", isCompleted: true),
            Task(title: "the round pegs in the square holes…", dueDate: Calendar.current.date(byAdding: .day, value: 1, to: Date())!),
