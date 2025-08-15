@@ -9,13 +9,11 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationSplitView {
+            SidebarView(userCreatedGroups: TaskGroup.examples())
+        }detail: {
+            TaskListView(title: "Tasks", tasks: Task.examples())
         }
-        .padding()
     }
 }
 

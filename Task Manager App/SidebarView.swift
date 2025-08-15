@@ -8,11 +8,31 @@
 import SwiftUI
 
 struct SidebarView: View {
+    let userCreatedGroups: [TaskGroup]
+    
+    //State for Selection
+    @State private var selectionState = TaskSection.all
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        List(selection: $selectionState) {
+            Section("Favourites",content: { // These list can be used without Sections as well
+                ForEach(TaskSection.allCases) { selection in
+                    Label(selection.displayName, systemImage: selection.iconName)
+                        .tag(selection)
+                }
+            })
+            Section("Your Groups", content: {
+                // These are personal Created Groups from TaskGroups examples.
+                ForEach(userCreatedGroups) { group in
+                    Label(group.title, systemImage: "folder")
+                        // .tag(selection) This is not working
+                        .tag(TaskSection.list(group))
+                }
+            })
+        }
     }
 }
 
 #Preview {
-    SidebarView()
+    SidebarView(userCreatedGroups: TaskGroup.examples())
+        .listStyle(.sidebar) //Added this line just to see in sidebar style
 }
