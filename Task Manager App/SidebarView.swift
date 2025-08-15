@@ -10,8 +10,8 @@ import SwiftUI
 struct SidebarView: View {
     let userCreatedGroups: [TaskGroup]
     
-    //State for Selection
-    @State private var selectionState = TaskSection.all
+    //State for Selection. This should come from top level
+    @Binding var selectionState :TaskSection
     var body: some View {
         List(selection: $selectionState) {
             Section("Favourites",content: { // These list can be used without Sections as well
@@ -33,6 +33,6 @@ struct SidebarView: View {
 }
 
 #Preview {
-    SidebarView(userCreatedGroups: TaskGroup.examples())
+    SidebarView(userCreatedGroups: TaskGroup.examples(), selectionState : .constant(.all))
         .listStyle(.sidebar) //Added this line just to see in sidebar style
 }
